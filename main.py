@@ -3,6 +3,12 @@ import pygame
 
 from constants import *
 
+class SelectedPiece:
+    def __init__(self, type: chess.PieceType, square: chess.Square) -> None:
+        self.type = type
+        self.square = square
+
+
 class App:
     def __init__(self) -> None:
         pygame.init()
@@ -12,6 +18,7 @@ class App:
         self.running = True
 
         self.board = chess.Board()
+        self.selected: SelectedPiece | None = None
 
     def mainloop(self) -> None:
         while self.running:
@@ -19,12 +26,15 @@ class App:
                 if event.type == pygame.QUIT:
                     self.running = False
 
-            self.render()
+            self.__render()
 
             pygame.display.flip()
             self.clock.tick(60)
 
         pygame.quit()
+
+    def handle_events(self) -> None:
+        pass
 
     def __coords_of_rank_file(self, rank: int, file: int) -> tuple[float, float]:
         return (SCREEN_WIDTH / 2 - 4 * SQUARE_SIZE + file * SQUARE_SIZE,
@@ -34,7 +44,7 @@ class App:
         return self.__coords_of_rank_file(chess.square_rank(square),
                                           chess.square_file(square))
 
-    def render(self) -> None:
+    def __render(self) -> None:
         self.screen.fill(BACKGROUND_COLOR)
 
         [self.screen.blit(DARK_SQUARE, self.__coords_of_rank_file(rank, file))
