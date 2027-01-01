@@ -31,11 +31,9 @@ class App:
         self.screen.fill(BACKGROUND_COLOR)
 
         [self.screen.blit(DARK_SQUARE, self.__coords_of_square(rank, file))
-            for rank in range(8) for file in range(8)
-            if (rank + file) % 2 == 0]
-        [self.screen.blit(LIGHT_SQUARE, self.__coords_of_square(rank, file))
-            for rank in range(8) for file in range(8)
-            if (rank + file) % 2 != 0]
+            if (rank + file) % 2 == 0 else
+         self.screen.blit(LIGHT_SQUARE, self.__coords_of_square(rank, file))
+            for rank in range(8) for file in range(8)]
 
 
 def main() -> None:
