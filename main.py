@@ -70,7 +70,6 @@ class App:
             else:
                 self.selected = None
 
-
     def __coords_of_rank_file(self, rank: int, file: int) -> tuple[float, float]:
         return (SCREEN_WIDTH / 2 - 4 * SQUARE_SIZE + file * SQUARE_SIZE,
                 SCREEN_HEIGHT / 2 + 3 * SQUARE_SIZE - rank * SQUARE_SIZE)
