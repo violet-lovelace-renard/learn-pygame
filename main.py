@@ -6,7 +6,7 @@ class App:
     def __init__(self) -> None:
         pygame.init()
 
-        self.screen = pygame.display.set_mode((1280, 720))
+        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.clock = pygame.time.Clock()
         self.running = True
 
@@ -23,8 +23,19 @@ class App:
 
         pygame.quit()
 
+    def __coords_of_square(self, rank: int, file: int) -> tuple[float, float]:
+        return (SCREEN_WIDTH / 2 - 4 * SQUARE_SIZE + file * SQUARE_SIZE,
+                SCREEN_HEIGHT / 2 + 3 * SQUARE_SIZE - rank * SQUARE_SIZE)
+
     def render(self) -> None:
-        self.screen.fill(BACKGROUND)
+        self.screen.fill(BACKGROUND_COLOR)
+
+        [self.screen.blit(DARK_SQUARE, self.__coords_of_square(rank, file))
+            for rank in range(8) for file in range(8)
+            if (rank + file) % 2 == 0]
+        [self.screen.blit(LIGHT_SQUARE, self.__coords_of_square(rank, file))
+            for rank in range(8) for file in range(8)
+            if (rank + file) % 2 != 0]
 
 
 def main() -> None:
