@@ -38,7 +38,7 @@ class App:
             if event.type == pygame.MOUSEBUTTONDOWN:
                 self.__handle_click(event)
 
-    def __handle_click(self, event) -> None:
+    def __handle_click(self, event: pygame.Event) -> None:
         square = self.__square_of_coords(*event.pos)
 
         if not self.selected:
