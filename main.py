@@ -26,22 +26,25 @@ class App:
 
         pygame.quit()
 
-    def __coords_of_square(self, rank: int, file: int) -> tuple[float, float]:
+    def __coords_of_rank_file(self, rank: int, file: int) -> tuple[float, float]:
         return (SCREEN_WIDTH / 2 - 4 * SQUARE_SIZE + file * SQUARE_SIZE,
                 SCREEN_HEIGHT / 2 + 3 * SQUARE_SIZE - rank * SQUARE_SIZE)
+
+    def __coords_of_square(self, square: chess.Square) -> tuple[float, float]:
+        return self.__coords_of_rank_file(chess.square_rank(square),
+                                          chess.square_file(square))
 
     def render(self) -> None:
         self.screen.fill(BACKGROUND_COLOR)
 
-        [self.screen.blit(DARK_SQUARE, self.__coords_of_square(rank, file))
+        [self.screen.blit(DARK_SQUARE, self.__coords_of_rank_file(rank, file))
             if (rank + file) % 2 == 0 else
-         self.screen.blit(LIGHT_SQUARE, self.__coords_of_square(rank, file))
+         self.screen.blit(LIGHT_SQUARE, self.__coords_of_rank_file(rank, file))
             for rank in range(8) for file in range(8)]
 
         for square, piece in self.board.piece_map().items():
             self.screen.blit(PIECE_IMAGES[(piece.piece_type, piece.color)],
-                             self.__coords_of_square(chess.square_rank(square),
-                                                     chess.square_file(square)))
+                             self.__coords_of_square(square))
 
 
 def main() -> None:
