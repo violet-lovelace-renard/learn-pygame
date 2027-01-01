@@ -1,3 +1,4 @@
+import chess
 import pygame
 
 from constants import *
@@ -9,6 +10,8 @@ class App:
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.clock = pygame.time.Clock()
         self.running = True
+
+        self.board = chess.Board()
 
     def mainloop(self) -> None:
         while self.running:
@@ -34,6 +37,11 @@ class App:
             if (rank + file) % 2 == 0 else
          self.screen.blit(LIGHT_SQUARE, self.__coords_of_square(rank, file))
             for rank in range(8) for file in range(8)]
+
+        for square, piece in self.board.piece_map().items():
+            self.screen.blit(PIECE_IMAGES[(piece.piece_type, piece.color)],
+                             self.__coords_of_square(chess.square_rank(square),
+                                                     chess.square_file(square)))
 
 
 def main() -> None:
